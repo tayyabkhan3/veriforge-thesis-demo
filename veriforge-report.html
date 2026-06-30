@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing Analysis Report</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-light: #eff6ff;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--gray-800);
+  line-height: 1.6;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+}
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--primary);
+}
+.header h1 { color: var(--primary); font-size: 1.8rem; margin: 0.5rem 0; }
+.company { color: var(--gray-600); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.meta { color: var(--gray-600); font-size: 0.85rem; }
+.summary-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+}
+.stat {
+  text-align: center;
+  padding: 0.5rem 1rem;
+  min-width: 80px;
+}
+.stat-val {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.stat.danger .stat-val { color: var(--danger); }
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.toc {
+  background: var(--primary-light);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+.toc h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.toc ul { list-style: none; columns: 2; }
+.toc li { margin: 0.2rem 0; }
+.toc a { color: var(--primary); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+h2 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+h3 {
+  color: var(--gray-800);
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem;
+}
+.narrative p { margin-bottom: 0.75rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid var(--gray-200);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+th {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:nth-child(even) { background: var(--gray-50); }
+dl.kvp {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+dt { font-weight: 600; color: var(--gray-600); }
+dd { color: var(--gray-800); }
+ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+.warnings {
+  background: #fef2f2;
+  border-left: 4px solid var(--danger);
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.warnings p { color: var(--danger); font-weight: 500; }
+@media print {
+  body { padding: 1rem; max-width: none; }
+  .section { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Manufacturing Analysis Report</h1>
+<div class="meta">
+Session: SESSION_test_1_process_report &bull; 
+Generated: 2026-06-30 11:17 UTC &bull; 
+Detail: Comprehensive
+ &bull; CAD: test_1_cad_model.step
+ &bull; Material: unknown
+</div></div>
+<div class="summary-bar">
+<div class="stat"><span class="stat-val">10</span><span class="stat-label">Features</span></div>
+<div class="stat"><span class="stat-val">21</span><span class="stat-label">Rules</span></div>
+<div class="stat"><span class="stat-val">4</span><span class="stat-label">Steps</span></div>
+<div class="stat"><span class="stat-val">5</span><span class="stat-label">Tools</span></div>
+<div class="stat"><span class="stat-val">1.00</span><span class="stat-label">Score</span></div>
+</div>
+<div class="toc"><h3>Contents</h3><ul>
+<li><a href="#executive_summary">1. Executive Summary</a></li>
+<li><a href="#design_specifications">2. Design Specifications</a></li>
+<li><a href="#feature_spec_mapping">3. Feature–Specification Mapping</a></li>
+<li><a href="#manufacturing_rules">4. Manufacturing Rules &amp; Constraints</a></li>
+<li><a href="#process_sequence">5. Process Sequence</a></li>
+<li><a href="#tooling_specifications">6. Tooling Specifications</a></li>
+<li><a href="#quality_checkpoints">7. Quality Checkpoints</a></li>
+<li><a href="#appendix">8. Appendix</a></li>
+</ul></div>
+<div class="section" id="executive_summary">
+<h2>1. Executive Summary</h2>
+<div class="narrative"><p>This report presents the complete manufacturing analysis for <strong>test_1_cad_model.step</strong>, a component specified in <strong>unknown</strong> with stock dimensions of Not determined.</p><p>Automated analysis identified <strong>10 instances across 5 groups distinct geometric features</strong> from the 3D CAD model and correlated them with 2D drawing specifications including GD&amp;T callouts, dimensional tolerances, and surface finish requirements.</p><p>No critical rule violations were detected; the design is compatible with standard manufacturing processes.</p><p>A <strong>4-step process sequence</strong> has been recommended, with <strong>5 cutting tools</strong> selected at an estimated tooling cost of <strong>189 USD</strong>. The overall manufacturability score is <strong>1 /1.0</strong>.</p></div>
+<dl class="kvp"><dt>Part</dt><dd>test_1_cad_model.step</dd><dt>Material</dt><dd>unknown</dd><dt>Stock Dimensions</dt><dd>Not determined</dd><dt>3D Features Detected</dt><dd>10 instances across 5 groups</dd><dt>GD&amp;T Callouts</dt><dd>6</dd><dt>Dimensional Measures</dt><dd>30</dd><dt>Surface Finish Callouts</dt><dd>0</dd><dt>Features Mapped (2D↔3D)</dt><dd>5/5</dd><dt>Critical Rule Violations</dt><dd>0</dd><dt>Manufacturability Score</dt><dd>1 /1.0</dd><dt>Process Steps</dt><dd>4</dd><dt>Tools Selected</dt><dd>5</dd><dt>Estimated Tooling Cost</dt><dd>189 USD</dd></dl>
+</div>
+<div class="section" id="design_specifications">
+<h2>2. Design Specifications</h2>
+<div class="narrative"><p>The part contains <strong>10 feature instances</strong> across <strong>5 feature groups</strong> (6x through hole, 1x blind hole, 1x boss, 1x fillet, 1x step). Drawing analysis extracted <strong>6 GD&amp;T callouts</strong>, <strong>30 dimensional measures</strong>, and <strong>0 surface finish requirements</strong>. Subsections below provide detailed breakdowns of each category with all extracted parameters and annotations.</p></div>
+<h3>2.1 Geometric Features</h3>
+<div class="narrative"><p>The most prevalent feature type is <strong>through hole</strong> (6 instances). The table below lists all detected features with confidence scores and full dimensional parameters.</p></div>
+<table><thead><tr><th>Feature Type</th><th>Face ID</th><th>Confidence</th><th>count</th><th>location</th><th>Notes</th></tr></thead><tbody><tr><td>through hole</td><td>N/A</td><td>90%</td><td>6</td><td>flange perimeter</td><td>Equally spaced around the flange</td></tr><tr><td>blind hole</td><td>N/A</td><td>80%</td><td>1</td><td>central top face</td><td>Appears to be a keyhole shape</td></tr><tr><td>boss</td><td>N/A</td><td>85%</td><td>1</td><td>central top face</td><td>Raised circular feature around the central hole</td></tr><tr><td>fillet</td><td>N/A</td><td>80%</td><td>1</td><td>junction of flange and shaft</td><td>Smooth transition between flange and shaft</td></tr><tr><td>step</td><td>N/A</td><td>75%</td><td>1</td><td>along the shaft</td><td>Visible change in diameter along the shaft</td></tr></tbody></table>
+<h3>2.2 GD&amp;T Specifications</h3>
+<div class="narrative"><p>A total of <strong>6 GD&amp;T specifications</strong> were extracted from the engineering drawing via OCR.</p></div>
+<table><thead><tr><th>Characteristic</th><th>Tolerance</th><th>Datum Reference</th></tr></thead><tbody><tr><td>U+2316</td><td>U+2300 0.020</td><td>AB(M)C(M)</td></tr><tr><td>U+2312</td><td></td><td></td></tr><tr><td>U+232D</td><td>0.020</td><td></td></tr><tr><td>U+23E4</td><td>0.020</td><td>A</td></tr><tr><td>U+232D</td><td>0.020</td><td></td></tr><tr><td>U+23E5</td><td>0.020</td><td></td></tr></tbody></table>
+<h3>2.3 Extracted Dimensions</h3>
+<div class="narrative"><p><strong>30 dimensional measures</strong> were extracted from the engineering drawing. The table below lists all detected dimensions with their nominal values, tolerances, and limits.</p></div>
+<table><thead><tr><th>Nominal Value</th><th>Tolerance</th><th>Upper Limit</th><th>Lower Limit</th></tr></thead><tbody><tr><td>U+2300 36</td><td>-</td><td>-</td><td>-</td></tr><tr><td>81</td><td>-</td><td>+0.05</td><td>-0.05</td></tr><tr><td></td><td>-</td><td>-</td><td>-</td></tr><tr><td>0.8</td><td>-</td><td>-</td><td>-</td></tr><tr><td>U+2300 20</td><td>-</td><td>+0.00</td><td>-0.005</td></tr><tr><td>12</td><td>-</td><td>+0.05</td><td>-0.00</td></tr><tr><td>72</td><td>-</td><td>-</td><td>-</td></tr><tr><td>U+2300 19</td><td>-</td><td>+0.50</td><td>-0.50</td></tr><tr><td>53</td><td>-</td><td>+0.05</td><td>-0.05</td></tr><tr><td>15</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td>0.8</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td>U+2300 45</td><td>g6</td><td>-0.005</td><td>-0.025</td></tr><tr><td></td><td>-</td><td>-</td><td>-</td></tr><tr><td>6</td><td>-</td><td>-</td><td>-</td></tr><tr><td>U+2300 28</td><td>-</td><td>+0.5</td><td>-0.5</td></tr><tr><td>0.8</td><td>-</td><td>-</td><td>-</td></tr><tr><td>15</td><td>-</td><td>-</td><td>-</td></tr><tr><td>R11</td><td>-</td><td>-</td><td>-</td></tr><tr><td>R11</td><td>-</td><td>-</td><td>-</td></tr><tr><td></td><td>-</td><td>-</td><td>-</td></tr><tr><td>7</td><td>-</td><td>+0.022</td><td>+0.010</td></tr><tr><td>0.8</td><td>-</td><td>-</td><td>-</td></tr><tr><td>0.8</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12</td><td>-</td><td>-</td><td>-</td></tr><tr><td></td><td>-</td><td>R6</td><td>-</td></tr><tr><td></td><td>-</td><td>-0.020</td><td>-0.020</td></tr><tr><td></td><td>-</td><td>8</td><td>8</td></tr><tr><td>15</td><td>-</td><td>-</td><td>-</td></tr></tbody></table>
+<h3>2.4 Surface Finish Requirements</h3>
+<div class="narrative"><p>No explicit surface roughness annotations were detected.</p></div>
+<h3>2.5 Material Specifications</h3>
+<div class="narrative"><p>The specified material is <strong>unknown</strong>.</p></div>
+<ul>
+<li>Material: unknown</li>
+<li>  - through_hole: compatibility 0.80 -- Standard tooling for Mild Steel 1018</li>
+<li>  - blind_hole: compatibility 0.80 -- Standard tooling for Mild Steel 1018</li>
+<li>  - boss: compatibility 0.80 -- Standard tooling for Mild Steel 1018</li>
+<li>  - fillet: compatibility 0.80 -- Standard tooling for Mild Steel 1018</li>
+<li>  - step: compatibility 0.80 -- Standard tooling for Mild Steel 1018</li>
+</ul>
+</div>
+<div class="section" id="feature_spec_mapping">
+<h2>3. Feature–Specification Mapping</h2>
+<div class="narrative"><p>The context fusion agent correlated 3D geometric features with 2D drawing annotations, achieving a <strong>100% mapping rate</strong> (5 of 5 features). <strong>4</strong> mappings have high confidence. All features were successfully mapped. The table below shows each mapping with its confidence score, method, applied tolerance, and GD&amp;T callout.</p></div>
+<dl class="kvp"><dt>Total 3D features</dt><dd>5</dd><dt>Total 2D features</dt><dd>28</dd><dt>Successfully mapped</dt><dd>5</dd><dt>High-confidence</dt><dd>4</dd><dt>Rejected / unmapped</dt><dd>0</dd></dl>
+<table><thead><tr><th>ID</th><th>3D Feature</th><th>Confidence</th><th>Method</th><th>Tolerance</th><th>GD&amp;T</th><th>Surface</th></tr></thead><tbody><tr><td>ENRICHED_F3D_001</td><td>F3D_001</td><td>0.95</td><td>hybrid</td><td>{'hole_diameter': '++0.022/+0.010'}</td><td>—</td><td>—</td></tr><tr><td>ENRICHED_F3D_002</td><td>F3D_002</td><td>0.95</td><td>hybrid</td><td>{'hole_diameter': '++0.022/+0.010'}</td><td>—</td><td>—</td></tr><tr><td>ENRICHED_F3D_004</td><td>F3D_004</td><td>0.90</td><td>hybrid</td><td>—</td><td>—</td><td>—</td></tr><tr><td>ENRICHED_F3D_005</td><td>F3D_005</td><td>0.95</td><td>hybrid</td><td>{'shoulder_length': '+0.05/-0.05'}</td><td>—</td><td>—</td></tr><tr><td>MAP_F3D_003</td><td>F3D_003</td><td>0.90</td><td>llm</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+</div>
+<div class="section" id="manufacturing_rules">
+<h2>4. Manufacturing Rules &amp; Constraints</h2>
+<div class="narrative"><p>The knowledge retrieval agent evaluated the design against <strong>21 manufacturing rules</strong>. No violations were found. The design conforms to all evaluated rules. The overall manufacturability score is <strong>1 /1.0</strong>.</p></div>
+<dl class="kvp"><dt>Total rules retrieved</dt><dd>21</dd><dt>Critical violations</dt><dd>0</dd><dt>Error violations</dt><dd>0</dd><dt>Warning violations</dt><dd>0</dd><dt>Manufacturability score</dt><dd>1 /1.0</dd></dl>
+<h3>4.1 Applicable Rules</h3>
+<div class="narrative"><p>The following 21 rules were evaluated against the part design.</p></div>
+<table><thead><tr><th>ID</th><th>Category</th><th>Severity</th><th>Description</th><th>Source</th></tr></thead><tbody><tr><td>SQL-6</td><td>blind_hole</td><td>WARNING</td><td>Blind hole L/D &gt; 5 causes chip evacuation issues</td><td>sql</td></tr><tr><td>SQL-7</td><td>fillet</td><td>ERROR</td><td>Internal radius &lt; 0.5mm not manufacturable with standard tools</td><td>sql</td></tr><tr><td>SQL-8</td><td>fillet</td><td>INFO</td><td>Prefer standard radii: 0.5, 0.8, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0 mm</td><td>sql</td></tr><tr><td>SQL-5</td><td>through_hole</td><td>WARNING</td><td>L/D ratio &gt; 10 requires deep-hole drilling</td><td>sql</td></tr><tr><td>SQL-13</td><td>boss</td><td>INFO</td><td>Small bosses difficult to hold during turning</td><td>sql</td></tr><tr><td>TAB-blind_hole-MIN-DIA</td><td>blind_hole</td><td>INFO</td><td>Minimum blind_hole diameter: 0.8mm for steel</td><td>tabular</td></tr><tr><td>TAB-blind_hole-MAX-DEPTH</td><td>blind_hole</td><td>INFO</td><td>Maximum blind_hole depth: 120.0mm for steel</td><td>tabular</td></tr><tr><td>TAB-blind_hole-ASPECT-RATIO</td><td>blind_hole</td><td>INFO</td><td>Maximum L/D ratio: 5.0 for steel</td><td>tabular</td></tr><tr><td>TAB-fillet-MIN-DIA</td><td>fillet</td><td>INFO</td><td>Minimum fillet diameter: 0.5mm for any</td><td>tabular</td></tr><tr><td>TAB-through_hole-MIN-DIA</td><td>through_hole</td><td>INFO</td><td>Minimum through_hole diameter: 0.5mm for steel</td><td>tabular</td></tr><tr><td>TAB-through_hole-MAX-DEPTH</td><td>through_hole</td><td>INFO</td><td>Maximum through_hole depth: 200.0mm for steel</td><td>tabular</td></tr><tr><td>TAB-through_hole-ASPECT-RATIO</td><td>through_hole</td><td>INFO</td><td>Maximum L/D ratio: 10.0 for steel</td><td>tabular</td></tr><tr><td>TAB-boss-MIN-DIA</td><td>boss</td><td>INFO</td><td>Minimum boss diameter: 10.0mm for steel</td><td>tabular</td></tr><tr><td>TAB-boss-MAX-DEPTH</td><td>boss</td><td>INFO</td><td>Maximum boss depth: 150.0mm for steel</td><td>tabular</td></tr><tr><td>DFM-THREAD-001</td><td>Thread Design</td><td>CRITICAL</td><td>When a threaded feature is detected (feature_3d_type = "thread"), the following constraints apply: - Thread engagement length should be at least 1.5 times the nominal diameter</td><td>rag</td></tr><tr><td>DFM-BOSS-002</td><td>Boss, Standoff, and Mounting Features</td><td>WARNING</td><td>DFM-BOSS-002: Boss Height and Strength Tall bosses face manufacturing and strength challenges. - Unsupported boss height ≤ 2.5 × OD - Example: 8mm OD boss → maximum 20mm free height</td><td>rag</td></tr><tr><td>DFM-HOLE-001</td><td>Hole Manufacturing</td><td>CRITICAL</td><td>DFM-HOLE-001: Minimum Hole Diameter The minimum manufacturable hole diameter depends on material and depth: SHALLOW HOLES (depth &lt; 3× diameter): - Steel/Aluminum: 0.5mm minimum</td><td>rag</td></tr><tr><td>DFM-CHAMFER-002</td><td>Chamfer and Edge Break Features</td><td>INFO</td><td>DFM-CHAMFER-002: Chamfer vs Fillet Selection Choosing between chamfers and fillets affects cost and machinability. - Faster to machine (single pass) - No special radius tools required</td><td>rag</td></tr><tr><td>DFM-RIB-004</td><td>Ribs, Gussets, and Stiffening Features</td><td>INFO</td><td>DFM-RIB-004: Gusset Design Guidelines Gussets are triangular ribs providing angular support. - Same rules as ribs: 0.5× to 0.7× wall thickness - Molded gussets: prevent sink marks on cosmetic faces</td><td>rag</td></tr><tr><td>DFM-WALL-005</td><td>Wall Thickness and Section Design</td><td>WARNING</td><td>DFM-WALL-005: Structural Wall Analysis Wall thickness directly relates to load-bearing capacity. - Thin-wall pressure vessel formula: t = PD / (2σ) - t = wall thickness</td><td>rag</td></tr><tr><td>DFM-UNDERCUT-004</td><td>Undercuts and Complex Geometry</td><td>INFO</td><td>DFM-UNDERCUT-004: Avoiding Undercuts Through Design Thoughtful design can avoid undercuts and reduce manufacturing cost. - Change mold opening direction to make undercut a straight pull</td><td>rag</td></tr></tbody></table>
+<h3>4.2 Violations &amp; Issues</h3>
+<div class="narrative"><p>No violations were detected.</p></div>
+<h3>4.3 Process Recommendations</h3>
+<div class="narrative"><p>Process recommendations are provided for 13 feature(s) based on the rule evaluation.</p></div>
+<table><thead><tr><th>Feature</th><th>Type</th><th>Process</th><th>Alternatives</th><th>Achievable Tol.</th><th>Surface Ra</th></tr></thead><tbody><tr><td>F3D_002</td><td>blind_hole</td><td>drilling</td><td></td><td>None</td><td>6.30 µm</td></tr><tr><td>F3D_002</td><td>blind_hole</td><td>drilling</td><td></td><td>None</td><td>3.20 µm</td></tr><tr><td>F3D_004</td><td>fillet</td><td>milling</td><td></td><td>None</td><td>N/A</td></tr><tr><td>F3D_001</td><td>through_hole</td><td>drilling</td><td></td><td>None</td><td>6.30 µm</td></tr><tr><td>F3D_001</td><td>through_hole</td><td>drilling</td><td></td><td>None</td><td>3.20 µm</td></tr><tr><td>F3D_001</td><td>through_hole</td><td>drilling</td><td></td><td>None</td><td>6.30 µm</td></tr><tr><td>F3D_003</td><td>boss</td><td>turning</td><td></td><td>None</td><td>3.20 µm</td></tr><tr><td>F3D_003</td><td>boss</td><td>turning</td><td></td><td>None</td><td>1.60 µm</td></tr><tr><td>F3D_001</td><td>through_hole</td><td>CNC_milling</td><td></td><td>None</td><td>N/A</td></tr><tr><td>F3D_002</td><td>blind_hole</td><td>CNC_milling</td><td></td><td>None</td><td>N/A</td></tr><tr><td>F3D_003</td><td>boss</td><td>CNC_milling</td><td></td><td>None</td><td>N/A</td></tr><tr><td>F3D_004</td><td>fillet</td><td>CNC_milling</td><td></td><td>None</td><td>N/A</td></tr><tr><td>F3D_005</td><td>step</td><td>CNC_milling</td><td></td><td>None</td><td>N/A</td></tr></tbody></table>
+</div>
+<div class="section" id="process_sequence">
+<h2>5. Process Sequence</h2>
+<div class="narrative"><p>A <strong>4-step manufacturing process sequence</strong> was generated by the AI agent with a confidence score of <strong>0.80</strong>. No alternative sequences were generated.</p></div>
+<dl class="kvp"><dt>Total process steps</dt><dd>4</dd><dt>Source</dt><dd>generated</dd><dt>Confidence</dt><dd>0.80</dd><dt>Alternatives evaluated</dt><dd>0</dd></dl>
+<h3>5.1 Recommended Sequence</h3>
+<table><thead><tr><th>Order</th><th>Process</th><th>Features</th><th>Outcomes</th><th>Rationale</th></tr></thead><tbody><tr><td>1</td><td>CNC Milling</td><td></td><td>Precise dimensions achieved, Complex 3D geometries machined, Tight tolerances (±0.025mm)</td><td>Machine pockets, slots, chamfers, and complex 3D features</td></tr><tr><td>2</td><td>Drilling</td><td>holes</td><td>Holes created to specified depth, Rough dimensional accuracy (±0.1mm)</td><td>Create holes to required depth and diameter</td></tr><tr><td>3</td><td>Tapping</td><td>threads</td><td>Internal threads cut to specification, Thread engagement strength established, Assembly-ready threaded holes</td><td>Cut internal threads for assembly</td></tr><tr><td>4</td><td>Deburring</td><td></td><td>Sharp edges removed, Safety hazards eliminated, Assembly-ready part edges</td><td>Remove sharp edges and burrs from machining</td></tr></tbody></table>
+<ul>
+<li>Sequence valid: yes</li>
+</ul>
+</div>
+<div class="section" id="tooling_specifications">
+<h2>6. Tooling Specifications</h2>
+<div class="narrative"><p>Tool selection was performed for <strong>3 of 4 processes</strong>, resulting in <strong>5 tools</strong> across <strong>5 operations</strong>. The estimated total tooling cost is <strong>189 USD</strong>. Tool types used: end_mill, drill, tap. Detailed cutting parameters, coatings, and cost breakdowns are listed per process in the subsections below.</p></div>
+<dl class="kvp"><dt>Total processes</dt><dd>4</dd><dt>Processes with tooling</dt><dd>3</dd><dt>Total tools selected</dt><dd>5</dd><dt>Total operations</dt><dd>5</dd><dt>Estimated total cost</dt><dd>189 USD</dd><dt>Unique tool types</dt><dd>end_mill, drill, tap</dd></dl>
+<h3>6.1 CNC Milling</h3>
+<table><thead><tr><th>Operation</th><th>Tool</th><th>Type</th><th>Dia mm</th><th>Material</th><th>Coating</th><th>Speed RPM</th><th>Feed mm/min</th><th>DOC mm</th><th>Coolant</th><th>Est. Cost $</th></tr></thead><tbody><tr><td>Roughing Pass</td><td>Ø20 Carbide End Mill, 4-Flute</td><td>end_mill</td><td>20</td><td>carbide</td><td>TiAlN</td><td>1909</td><td>610.90</td><td>2</td><td>flood</td><td>72</td></tr><tr><td>Finishing Pass</td><td>Ø6 Carbide Ball Nose End Mill, 2-Flute</td><td>end_mill</td><td>6</td><td>carbide</td><td>TiAlN</td><td>6366</td><td>1018.60</td><td>0.20</td><td>flood</td><td>38</td></tr></tbody></table>
+<h3>6.2 Drilling</h3>
+<table><thead><tr><th>Operation</th><th>Tool</th><th>Type</th><th>Dia mm</th><th>Material</th><th>Coating</th><th>Speed RPM</th><th>Feed mm/min</th><th>DOC mm</th><th>Coolant</th><th>Est. Cost $</th></tr></thead><tbody><tr><td>Spot Drilling</td><td>Ø6 Carbide Spot Drill, 90°</td><td>drill</td><td>6</td><td>carbide</td><td>TiAlN</td><td>4244</td><td>509.30</td><td>N/A</td><td>flood</td><td>25</td></tr><tr><td>Drilling</td><td>Ø10 Carbide Twist Drill</td><td>drill</td><td>10</td><td>carbide</td><td>TiAlN</td><td>2546</td><td>305.50</td><td>N/A</td><td>flood</td><td>38</td></tr></tbody></table>
+<h3>6.3 Tapping</h3>
+<table><thead><tr><th>Operation</th><th>Tool</th><th>Type</th><th>Dia mm</th><th>Material</th><th>Coating</th><th>Speed RPM</th><th>Feed mm/min</th><th>DOC mm</th><th>Coolant</th><th>Est. Cost $</th></tr></thead><tbody><tr><td>Tapping</td><td>M6x1.0 HSS Spiral Point Tap</td><td>tap</td><td>6</td><td>HSS-E</td><td>TiCN</td><td>840</td><td>840</td><td>N/A</td><td>cutting_oil</td><td>16</td></tr></tbody></table>
+<h3>6.4 Deburring</h3>
+<ul>
+<li>Manual or automated deburring - specialized tools not in library</li>
+</ul>
+</div>
+<div class="section" id="quality_checkpoints">
+<h2>7. Quality Checkpoints</h2>
+<div class="narrative"><p><strong>5 quality checkpoints</strong> have been defined across the manufacturing process. Each checkpoint specifies the inspection criteria and measurement method to ensure conformance with the design specifications.</p></div>
+<dl class="kvp"><dt>Total checkpoints</dt><dd>5</dd><dt>Critical items requiring attention</dt><dd>0</dd></dl>
+<table><thead><tr><th>#</th><th>After Process</th><th>Check</th><th>Critical Tolerances</th><th>Method</th><th>Accept/Reject</th></tr></thead><tbody><tr><td>1</td><td>CNC Milling</td><td>Dimensional verification of: general</td><td>{'hole_diameter': '++0.022/+0.010'}; {'hole_diameter': '++0.022/+0.010'}; {'shoulder_length': '+0.05/-0.05'}</td><td>Caliper / micrometer</td><td>Within tolerance</td></tr><tr><td>2</td><td>Drilling</td><td>Dimensional verification of: holes</td><td>—</td><td>Visual / caliper</td><td>Within tolerance</td></tr><tr><td>3</td><td>Tapping</td><td>Dimensional verification of: threads</td><td>—</td><td>Visual / caliper</td><td>Within tolerance</td></tr><tr><td>4</td><td>Deburring</td><td>Dimensional verification of: general</td><td>{'hole_diameter': '++0.022/+0.010'}; {'hole_diameter': '++0.022/+0.010'}; {'shoulder_length': '+0.05/-0.05'}</td><td>Caliper / micrometer</td><td>Within tolerance</td></tr><tr><td>5</td><td>Final Inspection</td><td>Complete dimensional &amp; surface verification</td><td>All GD&amp;T callouts</td><td>CMM / Surface profilometer</td><td>Drawing spec conformance</td></tr></tbody></table>
+</div>
+<div class="section" id="appendix">
+<h2>8. Appendix</h2>
+<div class="narrative"><p>This appendix provides supplementary data including pipeline confidence scores, human-in-the-loop modification history, and knowledge retrieval metadata.</p></div>
+<h3>A.1 Confidence Scores</h3>
+<div class="narrative"><p>Confidence scores reflect the certainty of each pipeline stage's output.</p></div>
+<table><thead><tr><th>Stage</th><th>Confidence</th></tr></thead><tbody><tr><td>Process Sequence</td><td>0.80</td></tr><tr><td>Tool Selection</td><td>1</td></tr><tr><td>Manufacturability</td><td>1</td></tr></tbody></table>
+<h3>A.2 Human-in-the-Loop Actions</h3>
+<div class="narrative"><p>No manual corrections were applied during this session.</p></div>
+<h3>A.3 Knowledge Retrieval Metadata</h3>
+<div class="narrative"><p>Metadata from the knowledge retrieval pipeline.</p></div>
+<dl class="kvp"><dt>Sources queried</dt><dd>mcp, tabular, sql, decision_tree, rag</dd><dt>Total rules found</dt><dd>21</dd><dt>SQL queries</dt><dd>5</dd><dt>RAG queries</dt><dd>5</dd><dt>Retrieval time</dt><dd>77 ms</dd></dl>
+</div>
+
+<div class="footer" style="text-align:center;color:#9ca3af;font-size:0.8rem;margin-top:2rem;padding-top:1rem;border-top:1px solid #e5e7eb;">
+Generated by Manufacturing Analysis Platform
+</div>
+</body>
+</html>
